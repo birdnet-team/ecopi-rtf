@@ -1,11 +1,10 @@
-import random
-
 import dash_bootstrap_components as dbc
 from dash import html
 from dash.dependencies import Input, Output, State
 
 import config as cfg
 from utils import data_processor as dp
+from utils import images
 from utils.strings import Strings
 from widgets.active_species import active_species
 from widgets.livestream_popup_player import livestream_popup_player
@@ -13,6 +12,13 @@ from widgets.popup_player import popup_player
 from widgets.recent_detections import recent_detections
 from widgets.recording_units import recording_units
 from widgets.stats_bar import stats_bar
+
+# Full width; small screens ask for less than their device pixel ratio would (~2x at most).
+HEADER_SIZES = "(max-width: 576px) 67vw, 100vw"
+
+
+def header_image():
+    return images.rotating_choice(cfg.MAIN_HEADER_IMG_LIST)
 
 
 def main_page_content(locale):
@@ -23,10 +29,8 @@ def main_page_content(locale):
         [
             html.Div(
                 [
-                    html.Img(
-                        src=cfg.SITE_ROOT + f"/assets/header_img/{random.choice(cfg.MAIN_HEADER_IMG_LIST)}",
-                        alt="",
-                        className="header-graphic",
+                    images.responsive_image(
+                        "header_img", header_image(), HEADER_SIZES, alt="", className="header-graphic"
                     ),
                     html.Div(
                         [

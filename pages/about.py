@@ -1,20 +1,24 @@
-import random
-
 import dash_bootstrap_components as dbc
 from dash import html
 
 import config as cfg
+from utils import images
 from utils.strings import Strings
+
+# At most 1200px wide; small screens ask for less than their device pixel ratio would (~2x at most).
+HEADER_SIZES = "(min-width: 1200px) 1200px, (max-width: 576px) 67vw, 100vw"
+
+
+def header_image():
+    return images.rotating_choice(cfg.ABOUT_HEADER_IMG_LIST)
 
 
 def about_page_header(locale):
     strings = Strings(locale, project=cfg.PROJECT_ID)
     return html.Div(
         [
-            html.Img(
-                src=cfg.SITE_ROOT + f"/assets/header_img/{random.choice(cfg.ABOUT_HEADER_IMG_LIST)}",
-                alt="",
-                className="species-header-image",
+            images.responsive_image(
+                "header_img", header_image(), HEADER_SIZES, alt="", className="species-header-image"
             ),
             html.Div(
                 dbc.Row(

@@ -16,6 +16,8 @@ from flask import Response, jsonify, request, send_file
 from flask_cors import CORS
 
 import config as cfg
+from pages import about as about_page
+from pages import main as main_page
 from pages.about import about_page_content
 from pages.dashboard import dashboard_page_content
 from pages.detections import detections_page_content, register_detections_callbacks
@@ -24,6 +26,7 @@ from pages.privacy import privacy_page_content
 from pages.recorder import display_recorder_page, register_recorder_callbacks
 from pages.species import display_species_page, register_species_callbacks
 from utils import data_processor as dp
+from utils import images
 from utils.cache import get_cache
 from utils.routing import route_name, split_path
 from utils.stats import increment_site_views
@@ -55,6 +58,8 @@ app = dash.Dash(
 # Enable CORS
 CORS(app.server)
 
+HEADER_PRELOAD_MARKER = "<!-- header-preload -->"
+
 # Define custom index string to include custom favicon and CSS
 app.index_string = f"""
 <!DOCTYPE html>
@@ -62,6 +67,7 @@ app.index_string = f"""
     <head>
         {{%metas%}}
         <title>{{%title%}}</title>
+        {HEADER_PRELOAD_MARKER}
         <link rel="icon" type="image/x-icon" href="{cfg.SITE_ROOT}/assets/{cfg.FAVICON}">
         <link rel="manifest" href="{cfg.SITE_ROOT}/{cfg.PWA_MANIFEST}">
         {{%css%}}
@@ -87,6 +93,20 @@ app.index_string = f"""
     </body>
 </html>
 """
+
+
+@dash.hooks.index()
+def add_header_preload(index):
+    """Preload the header image: Dash renders pages client-side, so the browser would
+    otherwise discover it only after all JS bundles and the page callback have loaded."""
+    parts, _ = split_path(request.path)
+    if not parts:
+        tag = images.preload_link("header_img", main_page.header_image(), main_page.HEADER_SIZES)
+    elif parts == ["about"]:
+        tag = images.preload_link("header_img", about_page.header_image(), about_page.HEADER_SIZES)
+    else:
+        tag = ""
+    return index.replace(HEADER_PRELOAD_MARKER, tag, 1)
 
 
 # Function to determine the locale from the user agent
