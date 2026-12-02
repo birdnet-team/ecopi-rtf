@@ -1,0 +1,32 @@
+name: Bug report
+description: Something in ecoPi-RTF behaves incorrectly or crashes.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Missing or delayed detections are often a recorder or ecoPi API issue, not ecoPi-RTF.
+        Please check `/ping` and whether the problem persists for more than a few minutes.
+  - type: dropdown
+    id: project
+    attributes:
+      label: Project
+      options:
+        - SWAMP
+        - AMiC
+        - Local / other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what did you expect?
+      description: The page or URL, the steps to reproduce, the actual and the expected behavior, and the full traceback if there is one.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: "Browser and device, or for local runs: OS, `python --version`, and the config file used."

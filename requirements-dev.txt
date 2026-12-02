@@ -1,0 +1,5 @@
+# Development dependencies (keep in sync with pyproject.toml's dev extra).
+-r requirements.txt
+pytest>=8.0
+ruff==0.15.10
+pre-commit>=3.7

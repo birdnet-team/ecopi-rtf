@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Host your own project
+    url: mailto:ccb-birdnet@cornell.edu
+    about: Interested in running ecoPi-RTF for your own monitoring project? Contact the BirdNET team.
+  - name: BirdNET models and inference
+    url: https://github.com/birdnet-team/birdnet
+    about: Questions about the BirdNET models themselves belong to the birdnet package.

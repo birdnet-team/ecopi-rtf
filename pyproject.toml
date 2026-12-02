@@ -1,0 +1,60 @@
+[project]
+name = "ecopi-rtf"
+version = "2.0.0"
+description = "Dash web app that shows real-time detections from ecoPi acoustic recorders."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "BirdNET-Team" }]
+keywords = ["bioacoustics", "acoustic monitoring", "birdnet", "ecopi", "dash"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Framework :: Dash",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering",
+]
+# Keep in sync with requirements.txt (used for deployment).
+dependencies = [
+  "dash >= 3.0, < 4",
+  "dash-bootstrap-components >= 2.0",
+  "dash-leaflet >= 1.1",
+  "plotly >= 6.0",
+  "pandas >= 2.2",
+  "numpy >= 2.0",
+  "requests >= 2.32",
+  "python-dotenv >= 1.0",
+  "PyYAML >= 6.0",
+  "pytz >= 2025.1",
+  "astral >= 3.2",
+  "gunicorn >= 23.0",
+  "flask-cors >= 5.0",
+  "diskcache >= 5.6",
+]
+
+[project.optional-dependencies]
+# Keep the ruff pin in sync with .pre-commit-config.yaml and .github/workflows/ci.yml.
+dev = ["pytest >= 8.0", "ruff == 0.15.10", "pre-commit >= 3.7"]
+
+[project.urls]
+Homepage = "https://github.com/birdnet-team/ecopi-rtf"
+Issues = "https://github.com/birdnet-team/ecopi-rtf/issues"
+Repository = "https://github.com/birdnet-team/ecopi-rtf.git"
+Changelog = "https://github.com/birdnet-team/ecopi-rtf/blob/main/CHANGELOG.md"
+
+# This is an app, not an installable package: there is no [build-system] and
+# dependencies are installed from requirements.txt / requirements-dev.txt.
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+exclude = [".venv", "cache", "export"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501", "B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
