@@ -1341,6 +1341,38 @@ dp_time_delta_days:
   cs: "dny"
   es: "días"
 
+dp_duration_year:
+  en: "y"
+  de: "J"
+  fr: "a"
+  it: "a"
+  cs: "r"
+  es: "a"
+
+dp_duration_day:
+  en: "d"
+  de: "T"
+  fr: "j"
+  it: "g"
+  cs: "d"
+  es: "d"
+
+dp_duration_hour:
+  en: "h"
+  de: "h"
+  fr: "h"
+  it: "h"
+  cs: "h"
+  es: "h"
+
+dp_duration_min:
+  en: "m"
+  de: "m"
+  fr: "m"
+  it: "m"
+  cs: "m"
+  es: "m"
+
 dp_time_delta_ago_prefix:
   en: ""
   de: "Vor"
