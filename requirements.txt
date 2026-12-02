@@ -1,11 +1,15 @@
-dash
-dash-bootstrap-components 
-plotly
-pandas
-python-dotenv
-numpy
-astral
-gunicorn
-flask-Cors
-dash-leaflet
-pyyaml
+# Runtime dependencies (keep in sync with pyproject.toml).
+dash>=3.0,<4
+dash-bootstrap-components>=2.0
+dash-leaflet>=1.1
+plotly>=6.0
+pandas>=2.2
+numpy>=2.0
+requests>=2.32
+python-dotenv>=1.0
+PyYAML>=6.0
+pytz>=2025.1
+astral>=3.2
+gunicorn>=23.0
+flask-cors>=5.0
+diskcache>=5.6

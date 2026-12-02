@@ -138,3 +138,12 @@ function openLivestream(url) {
 }
 
 window.openLivestream = openLivestream
+
+// Escape closes the livestream player (same as clicking its close button)
+document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const playerElement = document.querySelector("#livestream-popup");
+    if (playerElement && playerElement.classList.contains("visible")) {
+        document.querySelector("#close-livestream-popup-button")?.click();
+    }
+});

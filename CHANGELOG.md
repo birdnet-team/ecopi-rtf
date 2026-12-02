@@ -1,0 +1,62 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [2.0.0] - Unreleased
+
+### Changed
+
+- Migrated from ecoPi API v0.1 to v0.2. Counts, charts and statistics come from
+  the v0.2 aggregation endpoints instead of downloading and counting raw
+  detections, which cuts the load on the ecoPi API by orders of magnitude.
+- Weekly species frequencies now come from BirdNET Geomodel v4.0 instead of eBird
+  (`scripts/update_frequencies.py`); weeks without recordings are shown as "no data".
+- Quiet projects and recorders show their last active period; detections marked
+  as wrong (`confirmed=NO`) are excluded from counts.
+- Detection lists are always requested for a bounded time window with a limit
+  and paginated; there is no unbounded fallback any more when a window is empty.
+- The public `/api/detections` route is bounded and rate-limited: `limit` defaults to
+  100 (max 1000), the time window defaults to the last 24 h (max 31 days, 366 for
+  `sum=day|week|month`), times are rounded to the hour, and `sum` is served from
+  ecoPi aggregations.
+- All ecoPi requests go through one client (`utils/ecopi_api.py`) with timeouts and a
+  User-Agent that names the app and a contact address (`ECOPI_API_CONTACT`).
+  The optional OWL mirror is supported.
+- Results are kept in a shared disk cache (`CACHE_DIR`) used by all gunicorn workers;
+  the previous value is served while refreshing or when the API is unavailable; the
+  `/cache` warm-up route is lock-protected and rate-limited.
+- Production runs with `gunicorn -c gunicorn.conf.py app:server`.
+- Gentle layout polish: mobile fixes, empty states, localized number formats,
+  accessible labels, chronological date sorting, styled 404 page.
+
+### Security
+
+- `/media` no longer forwards the API token to arbitrary URLs; `/image` only serves
+  species images from the species info and `/tile` only plain OpenStreetMap tile
+  paths, without following redirects, from a size-bounded cache.
+
+### Fixed
+
+- Locale suffixes (`/de`, `/detections/en`, …) work on every page.
+- Footer links keep the current language and anchor.
+
+### Removed
+
+- The unused `detections_table` widget.
+
+### Added
+
+- `scripts/update_species_info.py` refreshes `assets/<project>_species_info.json` from
+  the [BirdNET taxonomy service](https://birdnet.cornell.edu/taxonomy), keeping weekly
+  frequencies and blacklist flags.
+- `scripts/export_detections.py` exports detections with windowed pagination.
+- Offline test suite with a mocked ecoPi API.
+- Repository scaffolding: `pyproject.toml` (ruff, pytest), pinned `requirements.txt`
+  minimums and `requirements-dev.txt`, pre-commit hooks, CI, `.env.example`,
+  contributing guide, code of conduct, security policy, `CITATION.cff`, `AGENTS.md`,
+  and a restructured README.

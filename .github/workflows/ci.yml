@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Keep this version in sync with the ruff pin in pyproject.toml and requirements-dev.txt.
+      - uses: astral-sh/ruff-action@v3
+        with:
+          version: "0.15.10"
+          args: "check"
+      - uses: astral-sh/ruff-action@v3
+        with:
+          version: "0.15.10"
+          args: "format --check"
+
+  test:
+    runs-on: ubuntu-latest
+    env:
+      # The tests are offline (mocked API); a dummy token stands in for the real one.
+      API_TOKEN: dummy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -q
