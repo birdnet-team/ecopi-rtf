@@ -213,7 +213,7 @@ def register_main_callbacks(app):
         total_detections_formatted = dp.format_number(total_detections["total_detections"], locale)
         detections_24h_formatted = dp.format_number(detections_24h["total_detections"], locale)
         species_24h_formatted = dp.format_number(species_24h, locale)
-        total_audio_formatted = f"{total_audio // 86400}d {total_audio % 86400 // 3600}h {total_audio % 3600 // 60}m"
+        total_audio_formatted = dp.format_duration(total_audio, locale)
 
         return total_detections_formatted, detections_24h_formatted, species_24h_formatted, total_audio_formatted
 

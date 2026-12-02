@@ -132,6 +132,29 @@ def test_detections_api_sum_uses_aggregation(fake_api):
     assert client.calls[0][0] == "time_series"
 
 
+def test_total_audio_sums_yearly_buckets(fake_api):
+    client = fake_api(
+        time_series={
+            "total_sum_recorded_minutes": 1e9,  # inflated by the API for multi-decade buckets; not used
+            "results": [
+                {"sum_recorded_minutes": 600.0},
+                {"sum_recorded_minutes": 30.5},
+                {"sum_recorded_minutes": None},
+            ],
+        }
+    )
+    assert dp.get_total_audio_duration() == 630 * 60 + 30
+    assert client.calls[0][1]["interval_unit"] == "year"
+    assert client.calls[0][1].get("interval_size", 1) == 1
+
+
+def test_format_duration_shows_years_from_365_days():
+    assert dp.format_duration(3 * 86400 + 4 * 3600 + 5 * 60) == "3d 4h 5m"
+    assert dp.format_duration(364 * 86400) == "364d 0h 0m"
+    assert dp.format_duration(2 * 365 * 86400 + 45 * 86400 + 6 * 3600 + 59) == "2y 45d 6h"
+    assert dp.format_duration(400 * 86400, locale="de") == "1J 35T 0h"
+
+
 def test_request_audio_requests_only_species_without_media(fake_api):
     client = fake_api(
         detections=[

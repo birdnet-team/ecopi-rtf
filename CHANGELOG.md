@@ -23,6 +23,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   instead of up to 1.2 MB), and the image is preloaded with the page instead of
   after all scripts. Header images now rotate every 10 minutes instead of on
   every page load.
+- The total audio counter shows years once a project passes 365 days
+  (e.g. "1y 285d 16h"; minutes are dropped at that scale), with localized unit
+  letters.
 
 ### Fixed
 
@@ -31,6 +34,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Matching latin-ext subsets are now bundled (loaded only when needed), and Noto
   Sans / Noto Serif sit before the generic fallback, per the brand guide's rule
   for non-Latin scripts.
+- Total recorded audio was wildly inflated for some projects (AMiC showed
+  over 11,000 days instead of about 650). The ecoPi API returns too many
+  recorded minutes when the whole project falls into one huge time bucket, so
+  the total is now summed from yearly buckets.
 
 ## [2.0.0] - Unreleased
 

@@ -224,6 +224,20 @@ def format_number(n, locale="en"):
     return text
 
 
+def format_duration(seconds, locale="en"):
+    """Compact duration: "2y 45d 6h" from one year on, else "45d 6h 12m" (365-day years)."""
+    strings = Strings(locale)
+    years, rest = divmod(max(0, int(seconds)), 365 * 86400)
+    days, rest = divmod(rest, 86400)
+    hours, minutes = rest // 3600, rest % 3600 // 60
+    parts = (
+        [(years, "year"), (days, "day"), (hours, "hour")]
+        if years
+        else [(days, "day"), (hours, "hour"), (minutes, "min")]
+    )
+    return " ".join(f"{value}{strings.get('dp_duration_' + unit)}" for value, unit in parts)
+
+
 def format_decimal(x, locale="en", digits=1):
     """Decimal comma for de/es/it/fr/cs; non-numbers (e.g. "N/A") are passed through."""
     if not isinstance(x, int | float):
@@ -382,8 +396,9 @@ def _last_detection(species_code: str, min_conf: float) -> str | None:
 
 @cached(ttl=60 * 60)
 def _total_recorded_minutes() -> float:
-    data = api().time_series(start=project_start(), interval_unit="year", interval_size=100)
-    return data.get("total_sum_recorded_minutes") or 0.0
+    # Yearly buckets: one bucket spanning the whole project inflates the minutes (API bug, ~18x for amic).
+    data = api().time_series(start=project_start(), interval_unit="year")
+    return sum(row.get("sum_recorded_minutes") or 0.0 for row in data.get("results", []))
 
 
 @cached(ttl=25 * 60)
