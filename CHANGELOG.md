@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Gently modernized the UI: frosted sticky navbar with a pill-shaped donate
+  button, gradient hero overlay, larger stat numbers, short accent bars instead of
+  vertical divider lines, rounded cards with a soft shadow and hover lift, pill
+  buttons and weather chips, borderless tables with a light header, rounded map
+  and popups, visible keyboard focus rings and reduced-motion support.
+
 ## [2.0.0] - Unreleased
 
 ### Changed
