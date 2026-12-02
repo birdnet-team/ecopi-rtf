@@ -1,8 +1,11 @@
-from dash import html, dcc
 import dash_bootstrap_components as dbc
+from dash import html
+
+from utils.strings import Strings
 
 
-def livestream_popup_player():
+def livestream_popup_player(locale="en"):
+    strings = Strings(locale)
     return html.Div(
         [
             html.Div(id="livestream-popup-backdrop", className="d-none"),
@@ -15,15 +18,17 @@ def livestream_popup_player():
                         children=[
                             dbc.Row(
                                 [
-                                    dbc.Col(  
+                                    dbc.Col(
                                         html.H5("Livestream", className="card-title"),
                                     ),
-
                                     dbc.Col(
                                         [
                                             html.A(
                                                 html.I(className="bi bi-x-lg"),
                                                 id="close-livestream-popup-button",
+                                                role="button",
+                                                title=strings.get("misc_close"),
+                                                **{"aria-label": strings.get("misc_close")},
                                             )
                                         ],
                                         class_name="d-flex justify-content-end",
@@ -32,13 +37,20 @@ def livestream_popup_player():
                             ),
                             dbc.Row(children=[html.Canvas(id="livestream-spectrogram")], className="mt-3"),
                         ],
-                    className="d-none"),
+                        className="d-none",
+                    ),
                     html.Div(
                         id="livestream-popup-footer",
                         className="d-flex justify-content-evenly mt-3",
                         children=[
-                            html.A(html.H4(className="bi bi-pause-fill"), id='livestream-popup-play-button'),
-                            ],
+                            html.A(
+                                html.H4(className="bi bi-pause-fill"),
+                                id="livestream-popup-play-button",
+                                role="button",
+                                title=strings.get("misc_pause"),
+                                **{"aria-label": strings.get("misc_pause")},
+                            ),
+                        ],
                     ),
                 ],
             ),

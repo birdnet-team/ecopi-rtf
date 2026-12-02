@@ -1,5 +1,6 @@
-from dash import html, dcc
 import dash_bootstrap_components as dbc
+from dash import html
+
 
 def dashboard_page_content(locale):
     return html.Div(

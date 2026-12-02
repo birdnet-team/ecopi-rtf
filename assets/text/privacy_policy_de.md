@@ -41,7 +41,7 @@ Postfach 100 920
 
 #### Umsatzsteueridentifikationsnummer
 
-USt.-IdNr. De 140857609
+USt.-IdNr. DE 140857609
 
 #### Bankverbindung
 

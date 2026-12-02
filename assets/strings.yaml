@@ -58,8 +58,6 @@ projects:
       it: "Il progetto di Monitoraggio Acustico a Chemnitz combina tecnologia e coinvolgimento dei visitatori per mostrare il potere del monitoraggio acustico nella comprensione del mondo naturale. Ascoltando i suoni degli uccelli nel Giardino Botanico, i visitatori possono esplorare come vengono utilizzati strumenti avanzati per studiare la fauna selvatica e apprezzare meglio la diversità degli uccelli nella zona."
       cs: "Projekt Akustického Monitorování v Chemnitzu kombinuje technologii a zapojení návštěvníků, aby ukázal sílu akustického monitorování při porozumění přírodnímu světu. Posloucháním zvuků ptáků v Botanické zahradě mohou návštěvníci prozkoumat, jak jsou pokročilé nástroje používány ke studiu divoké přírody a lépe ocenit rozmanitost ptactva v oblasti."
       es: "El proyecto de Monitoreo Acústico en Chemnitz combina tecnología y participación de los visitantes para mostrar el poder del monitoreo acústico en la comprensión del mundo natural. Al escuchar los sonidos de los pájaros en el Jardín Botánico, los visitantes pueden explorar cómo se utilizan herramientas avanzadas para estudiar la vida silvestre y obtener una apreciación más profunda de la diversidad de aves en el área."
-
-# Habitat strings
 habitat_urban:
   en: "Urban"
   de: "Urban"
@@ -148,7 +146,6 @@ habitat_feeder_garden_and_pond:
   cs: "Krmný zahrada & rybník"
   es: "Jardín de alimentación & estanque"
 
-# General site strings
 main_page_title:
   en: "Main Page"
   de: "Startseite"
@@ -366,12 +363,12 @@ species_wd_today:
   es: "Hoy"
 
 species_wd_frequency:
-  en: "eBird checklist frequency"
-  de: "eBird Checklisten-Frequenz"
-  fr: "Fréquence des listes eBird"
-  it: "Frequenza delle liste di controllo eBird"
-  cs: "Frekvence kontrolních seznamů eBird"
-  es: "Frecuencia de listas de eBird"
+  en: "Expected occurrence (BirdNET Geomodel)"
+  de: "Erwartetes Vorkommen (BirdNET Geomodel)"
+  fr: "Présence attendue (BirdNET Geomodel)"
+  it: "Presenza attesa (BirdNET Geomodel)"
+  cs: "Očekávaný výskyt (BirdNET Geomodel)"
+  es: "Presencia esperada (BirdNET Geomodel)"
 
 species_wd_no_data:
   en: "No data"
@@ -1314,19 +1311,19 @@ dp_time_delta_min:
 
 dp_time_delta_hr:
   en: "hr"
-  de: "std"
+  de: "Std."
   fr: "h"
   it: "ora"
-  cs: "hod"
-  es: "hr"
+  cs: "hod."
+  es: "h"
 
 dp_time_delta_hrs:
   en: "hrs"
-  de: "std"
+  de: "Std."
   fr: "h"
   it: "ore"
-  cs: "hod"
-  es: "hrs"
+  cs: "hod."
+  es: "h"
 
 dp_time_delta_day:
   en: "day"
@@ -1497,3 +1494,67 @@ misc_share_listen:
   it: "Ascolta l'audio"
   cs: "Poslechněte si zvuk"
   es: "Escuchar el audio"
+
+misc_no_recent_detections:
+  en: "No recent detections to show."
+  de: "Keine aktuellen Detektionen vorhanden."
+  fr: "Aucune détection récente à afficher."
+  it: "Nessun rilevamento recente da mostrare."
+  cs: "Žádné nedávné detekce k zobrazení."
+  es: "No hay detecciones recientes para mostrar."
+
+misc_play_recording:
+  en: "Play recording"
+  de: "Aufnahme abspielen"
+  fr: "Lire l'enregistrement"
+  it: "Riproduci la registrazione"
+  cs: "Přehrát nahrávku"
+  es: "Reproducir grabación"
+
+misc_species_stats:
+  en: "Species statistics"
+  de: "Artstatistiken"
+  fr: "Statistiques de l'espèce"
+  it: "Statistiche della specie"
+  cs: "Statistiky druhu"
+  es: "Estadísticas de la especie"
+
+misc_close:
+  en: "Close"
+  de: "Schließen"
+  fr: "Fermer"
+  it: "Chiudi"
+  cs: "Zavřít"
+  es: "Cerrar"
+
+misc_previous:
+  en: "Previous"
+  de: "Zurück"
+  fr: "Précédent"
+  it: "Precedente"
+  cs: "Předchozí"
+  es: "Anterior"
+
+misc_next:
+  en: "Next"
+  de: "Weiter"
+  fr: "Suivant"
+  it: "Successivo"
+  cs: "Další"
+  es: "Siguiente"
+
+misc_replay:
+  en: "Replay"
+  de: "Erneut abspielen"
+  fr: "Rejouer"
+  it: "Riascolta"
+  cs: "Přehrát znovu"
+  es: "Repetir"
+
+misc_pause:
+  en: "Pause"
+  de: "Pause"
+  fr: "Pause"
+  it: "Pausa"
+  cs: "Pozastavit"
+  es: "Pausa"

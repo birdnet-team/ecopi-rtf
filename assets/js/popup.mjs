@@ -71,7 +71,7 @@ function openPlayer(index) {
     const recorderElement = document.querySelector("#popup-recorder");
     recorderElement.textContent = `${data.recorder_field_id}`;
     const confidenceElement = document.querySelector("#popup-confidence-text");
-    confidenceElement.textContent = `${(data.confidence / 10).toFixed(1)}`;
+    confidenceElement.textContent = data.score_text ?? (data.confidence / 10).toFixed(1);
     const confidenceBar = document.querySelector("#popup-confidence-bar");
     const confidence = data.confidence;
     if (confidence < 33) {
@@ -186,3 +186,12 @@ function openPlayer(index) {
 }
 
 window.openPlayer = openPlayer
+
+// Escape closes the player (same as clicking its close button)
+document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const playerElement = document.querySelector("#popup");
+    if (playerElement && playerElement.classList.contains("visible")) {
+        document.querySelector("#close-popup-button")?.click();
+    }
+});
