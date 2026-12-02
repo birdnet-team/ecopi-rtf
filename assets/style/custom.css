@@ -1,9 +1,40 @@
-/* Import local fonts */
+/* Local fonts (Google Fonts subsets via Fontsource: Montserrat 9.000, Merriweather 2.002).
+   The latin-ext files cover Czech and other Central European letters and are only
+   downloaded when a page uses them. */
+@font-face {
+    font-family: 'Montserrat';
+    src: url('{{SITE_ROOT}}/assets/external/fonts/Montserrat-Light.woff2') format('woff2');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url('{{SITE_ROOT}}/assets/external/fonts/Montserrat-Light-LatinExt.woff2') format('woff2');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 @font-face {
     font-family: 'Montserrat';
     src: url('{{SITE_ROOT}}/assets/external/fonts/Montserrat-Regular.woff2') format('woff2');
     font-weight: 400;
     font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url('{{SITE_ROOT}}/assets/external/fonts/Montserrat-Regular-LatinExt.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
@@ -11,27 +42,17 @@
     src: url('{{SITE_ROOT}}/assets/external/fonts/Montserrat-Bold.woff2') format('woff2');
     font-weight: 700;
     font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
     font-family: 'Montserrat';
-    src: url('{{SITE_ROOT}}/assets/external/fonts/Montserrat-Light.woff2') format('woff2');
-    font-weight: 300;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: 'Merriweather';
-    src: url('{{SITE_ROOT}}/assets/external/fonts/Merriweather-Regular.woff2') format('woff2');
-    font-weight: 400;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: 'Merriweather';
-    src: url('{{SITE_ROOT}}/assets/external/fonts/Merriweather-Bold.woff2') format('woff2');
+    src: url('{{SITE_ROOT}}/assets/external/fonts/Montserrat-Bold-LatinExt.woff2') format('woff2');
     font-weight: 700;
     font-style: normal;
+    font-display: swap;
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
@@ -39,40 +60,134 @@
     src: url('{{SITE_ROOT}}/assets/external/fonts/Merriweather-Light.woff2') format('woff2');
     font-weight: 300;
     font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'Merriweather';
+    src: url('{{SITE_ROOT}}/assets/external/fonts/Merriweather-Light-LatinExt.woff2') format('woff2');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: 'Merriweather';
+    src: url('{{SITE_ROOT}}/assets/external/fonts/Merriweather-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'Merriweather';
+    src: url('{{SITE_ROOT}}/assets/external/fonts/Merriweather-Regular-LatinExt.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: 'Merriweather';
+    src: url('{{SITE_ROOT}}/assets/external/fonts/Merriweather-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'Merriweather';
+    src: url('{{SITE_ROOT}}/assets/external/fonts/Merriweather-Bold-LatinExt.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Design tokens (project colors are injected by app.py) */
+:root {
+    --font-sans: 'Montserrat', 'Noto Sans', sans-serif;
+    --font-serif: 'Merriweather', 'Noto Serif', serif;
+    --radius-sm: 6px;
+    --radius: 12px;
+    --radius-pill: 999px;
+    --border-subtle: rgba(0, 0, 0, 0.08);
+    --surface-muted: #f6f7f8;
+    --text-muted: #6c757d;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.18);
+    --ease: 0.2s ease;
 }
 
 /* Custom CSS for the layout */
 body {
-    font-family: 'Montserrat', sans-serif; /* Set the default font */
-    /*max-width: 1200px;*/ /* Set the maximum site width */
+    font-family: var(--font-sans); /* Set the default font */
     margin: 0 auto; /* Center the content */
     padding: 0 0px; /* Add some padding to the sides */
     letter-spacing: 0.02em; /* Adjust letter spacing for body text */
+    background-color: #fff;
+    color: #212529;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
 }
 
+::selection {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+:focus-visible {
+    outline: 2px solid var(--button-color);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Type hierarchy follows the Cornell Lab brand guide (Gibson / Suisse Works).
+   Montserrat and Merriweather stand in; both run larger than the brand faces,
+   so body and subhead sizes are scaled down slightly to match visually. */
 h1, h2, h3, h4, h5 {
-    font-family: 'Montserrat', sans-serif; /* Ensure Montserrat font is applied */
-    letter-spacing: -.03em; /* Adjust letter spacing for headings */
+    font-family: var(--font-sans); /* Ensure Montserrat font is applied */
+    letter-spacing: -.02em; /* Adjust letter spacing for headings */
 }
 
 h1 {
     font-weight: 300; /* Light */
-    font-size: 4.0rem; /* Headline size */
+    font-size: 4.625rem; /* Headline size */
 }
 
 h2 {
     font-weight: 300; /* Light */
-    font-size: 2.25rem; /* Subhead size */
+    font-size: 2.5rem; /* Subhead size */
 }
 
 h3 {
-    font-weight: 400; /* Regular */
-    font-size: 1.75rem; /* Title size */
+    font-weight: 400; /* Book */
+    font-size: 2rem; /* Title size */
 }
 
 h4 {
-    font-weight: 400; /* Regular */
-    font-size: 1.33em; /* Section tag size */
+    font-weight: 400; /* Book */
+    font-size: 1.5rem; /* Section tag size */
+}
+
+/* Player control icons are h4 elements */
+h4.bi {
+    font-size: 1.33em;
 }
 
 h5 {
@@ -85,19 +200,27 @@ h6 {
     font-size: 0.9em; /* Section tag size */
 }
 
+/* Paragraph copy: Suisse Works Regular 1.125rem in the guide */
 p {
-    font-family: 'Merriweather', serif;
-    font-weight: 300;
-    font-size: .85rem;
-    letter-spacing: 0.02em;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.75;
+    letter-spacing: 0.01em;
+}
+
+/* Small paragraph copy: Suisse Works Regular .875rem in the guide */
+p.small-text {
+    font-size: 0.8rem;
 }
 
 a {
     text-decoration: none;
+    transition: color var(--ease), opacity var(--ease);
 }
 
 .caption {
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 400; /* Regular */
     font-size: .85rem; /* Caption size */
     letter-spacing: 0.01em; /* Adjust letter spacing for captions */
@@ -178,11 +301,62 @@ a {
 }
 
 nav .navbar-nav {
-    margin-left: auto; 
+    margin-left: auto;
+    align-items: center;
 }
 
+/* Frosted sticky navbar */
 .navbar-border {
-    border-top: 5px solid var(--primary-color); /* 3px red border */
+    border-top: 3px solid var(--primary-color);
+    background-color: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    box-shadow: 0 1px 0 var(--border-subtle), 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.navbar-border .nav-link {
+    color: #444;
+    border-radius: var(--radius-sm);
+    transition: color var(--ease), background-color var(--ease);
+}
+
+.navbar-border .nav-link:hover,
+.navbar-border .nav-link:focus-visible {
+    color: var(--primary-color);
+}
+
+.navbar-border .dropdown-menu {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    padding: 6px;
+}
+
+.navbar-border .dropdown-item {
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+}
+
+/* Recorder items nest a NavLink inside the menu item */
+.navbar-border .dropdown-item .dropdown-item {
+    padding: 0;
+    background: none;
+    color: inherit;
+}
+
+.navbar-border .dropdown-item:hover,
+.navbar-border .dropdown-item:focus {
+    background-color: var(--surface-muted);
+    color: var(--primary-color);
+}
+
+.navbar-toggler {
+    border: none;
+    border-radius: var(--radius-sm);
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 2px var(--border-subtle);
 }
 
 .home-text {
@@ -202,14 +376,19 @@ nav .navbar-nav {
     position: relative;
 }
 
+.nav-link.active-nav {
+    color: var(--primary-color) !important;
+}
+
 .nav-link.active-nav::after {
     content: '';
     position: absolute;
-    bottom: -0.5rem; /* Adjust the position of the bar */
-    left: 0;
-    width: 100%;
-    height: 3px; /* Height of the bar */
-    background-color: var(--primary-color); /* Color of the bar */
+    bottom: -0.35rem;
+    left: 0.5rem;
+    right: 0.5rem;
+    height: 3px;
+    border-radius: var(--radius-pill);
+    background-color: var(--primary-color);
 }
 
 @media (max-width: 768px) {
@@ -225,22 +404,25 @@ nav .navbar-nav {
 #nav-donate {
     color: white;
     background-color: var(--primary-color);
-    margin-top: -9px;
-    padding-top: 16px;
-    width: 100px;
+    border-radius: var(--radius-pill);
+    padding: 0.4rem 1.25rem;
+    margin-left: 12px;
+    font-weight: 700;
     text-align: center;
-    margin-left: 10px;
+    box-shadow: var(--shadow-sm);
+    transition: filter var(--ease), box-shadow var(--ease), transform var(--ease);
+}
+
+#nav-donate:hover {
+    filter: brightness(1.1);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
 }
 
 @media (max-width: 768px) {
     #nav-donate {
-        color: #666;
-        background-color: inherit;
-        margin-top: 7px;
-        padding-top: 0;
-        width: auto;
-        text-align: inherit;
-        margin-left: 0;
+        display: inline-block;
+        margin: 8px 0;
     }
 }
 
@@ -255,14 +437,12 @@ nav .navbar-nav {
     position: absolute;
     top: 0;
     left: 0;
-    width: 45%;
-    max-width: 800px;
+    width: 55%;
+    max-width: 900px;
     height: 100%;
-    background-color: rgba(46, 38, 31, .6); /* Black with 50% transparency */
-    backdrop-filter: blur(3px); /* For modern browsers */
-    -webkit-backdrop-filter: blur(3px); /* For Safari */
+    background: linear-gradient(90deg, rgba(20, 17, 14, 0.75) 0%, rgba(20, 17, 14, 0.45) 65%, rgba(20, 17, 14, 0) 100%);
     color: white;
-    border-right: 2px solid white;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
     display: flex;
     flex-direction: column;
     justify-content: center; /* Center items vertically */
@@ -273,13 +453,16 @@ nav .navbar-nav {
 
 .header-overlay h1 {
     font-size: 3rem;
+    line-height: 1.1;
     margin: 0;
+    max-width: 14em;
 }
 
 .header-overlay h2 {
-    font-size: 2rem;
-    margin: 0;
+    font-size: 1.6rem;
+    margin: 0.75rem 0 0;
     text-align: left;
+    opacity: 0.9;
 }
 
 @media (max-width: 1024px) {
@@ -310,27 +493,35 @@ nav .navbar-nav {
 
 .listen-live-button {
     position: absolute;
-    bottom: 20px; 
-    right: 20px; 
-    background-color: var(--button-color); 
-    color: white; 
-    border: none; 
-    border-radius: 20px; 
-    padding: 10px 20px; 
+    bottom: 24px;
+    right: 24px;
+    background-color: var(--button-color);
+    color: white;
+    border: none;
+    border-radius: var(--radius-pill);
+    padding: 10px 22px;
     font-size: 1rem;
-    display: flex; 
-    align-items: center; 
-    cursor: pointer; 
-    z-index: 10; 
-    /*display: none; /* for now, hide the button */
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: var(--shadow-lg);
+    transition: filter var(--ease), transform var(--ease);
 }
 
 .listen-live-button i {
-    margin-right: 5px; /* Space between icon and text */
+    margin-right: 6px; /* Space between icon and text */
+}
+
+.listen-live-button:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
 }
 
 .listen-live-button:active {
-    background-color: var(--button-color); 
+    background-color: var(--button-color);
+    transform: none;
 }
 
 .stat-row-container {
@@ -341,24 +532,47 @@ nav .navbar-nav {
 
 .stat-row {
     background-color: var(--secondary-color);
-    color: white; 
-    padding: 1px 15px; 
-    text-align: center; 
-    margin: 0; 
-    margin-left: auto; 
-    margin-right: auto; 
+    color: white;
+    padding: 14px 15px;
+    text-align: center;
+    margin: 0;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .stat-column {
-    padding: 5px; 
+    padding: 6px 16px;
     text-align: left;
     font-size: 1rem;
     font-weight: 400;
 }
 
+@media (min-width: 768px) {
+    .stat-column + .stat-column {
+        border-left: 1px solid rgba(255, 255, 255, 0.15);
+    }
+}
+
+.stat-column h4 {
+    font-weight: 700;
+    font-size: 1.6rem;
+    letter-spacing: -0.02em;
+    margin: 2px 0 0;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 576px) {
+    .stat-column h4 {
+        font-size: 1.25rem;
+    }
+}
+
 .stats-bar-headline {
-    font-size: 0.9rem;
+    font-size: 0.7rem;
     font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.75;
     margin-top: 0;
     margin-bottom: 0;
 }
@@ -370,28 +584,43 @@ nav .navbar-nav {
 .main-content {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 15px;
+    padding: 2rem 15px 15px;
 }
 
+/* Section headings use the guide's subhead (h2) style */
 .divider-heading {
-    margin-top: 0.5em;
-    margin-bottom: 0.5em;
-    font-size: 1.5em;
+    margin-top: 0;
+    margin-bottom: 0.4em;
+    font-size: 2.25rem;
+    font-weight: 300;
     text-align: center;
     position: relative;
 }
 
+/* Section header: the first line is dropped, the last becomes a short accent bar */
 .divider-line {
-    width: 1px; 
-    height: 2em;
-    background-color: #000;  
-    margin: 0 auto;  
+    width: 48px;
+    height: 3px;
+    border-radius: var(--radius-pill);
+    background-color: var(--primary-color);
+    margin: 0 auto 1.5rem;
+}
+
+.divider-container .divider-line:first-child {
+    display: none;
 }
 
 .divider-container {
     display: flex;
     flex-direction: column;
     align-items: center;
+    margin-top: 3.5rem;
+}
+
+@media (max-width: 576px) {
+    .divider-heading {
+        font-size: 1.5rem;
+    }
 }
 
 .text-right {
@@ -413,27 +642,35 @@ nav .navbar-nav {
 }
 
 .btn-href {
-    background-color: var(--button-color); 
-    color: white; 
-    border: none; 
-    border-radius: 20px; 
-    padding: 7px 20px; 
-    font-size: 1rem;
-    display: flex; 
-    align-items: center; 
-    cursor: pointer; 
-    z-index: 10; 
+    background-color: var(--button-color);
+    color: white;
+    border: none;
+    border-radius: var(--radius-pill);
+    padding: 8px 22px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    z-index: 10;
     text-decoration: none;
+    box-shadow: var(--shadow-sm);
+    transition: filter var(--ease), box-shadow var(--ease), transform var(--ease);
 }
 
-.btn-href:hover {
-    background-color: white;
-    color: var(--button-color);
+.btn-href:hover,
+.btn-href:focus-visible {
+    background-color: var(--button-color);
+    color: white;
+    filter: brightness(1.1);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
     text-decoration: none;
 }
 
 .btn-href:active {
-    background-color: var(--button-color); 
+    background-color: var(--button-color);
+    transform: none;
 }
 
 .spinner {
@@ -465,7 +702,12 @@ nav .navbar-nav {
     max-height: 50px;
     max-width: 100%;
     object-fit: contain;
-    border-radius: 5%;
+    border-radius: var(--radius-sm);
+    transition: transform var(--ease);
+}
+
+a:hover > .species-image {
+    transform: scale(1.05);
 }
 
 @media screen and (max-width: 768px) {
@@ -478,14 +720,16 @@ nav .navbar-nav {
 
 .total-detections-bar {
     width: 100%;
-    height: 10px;
-    background-color: #e0e0e0;
-    border-radius: 5px;
+    height: 8px;
+    background-color: #ebedef;
+    border-radius: var(--radius-pill);
     overflow: hidden;
+    margin-top: 3px;
 }
 
 .total-detections-bar-fill {
     height: 100%;
+    border-radius: var(--radius-pill);
     background-color: var(--plot-primary-color);
 }
 
@@ -536,28 +780,64 @@ nav .navbar-nav {
 
 .card-title {
     font-size: 1em;
+    font-weight: 700;
+    letter-spacing: -0.01em;
 }
 
 .card-subtitle {
     font-size: 0.75em;
+    font-style: italic;
+}
+
+/* Soft, borderless cards with a gentle hover lift */
+.main-content .card,
+.species-main-content .card {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: box-shadow var(--ease), transform var(--ease);
+}
+
+.main-content .card:hover,
+.species-main-content .card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.main-content .card-header {
+    background-color: var(--surface-muted);
+    border-bottom: 1px solid var(--border-subtle);
+    font-weight: 700;
 }
 
 .card-img-top {
     position: relative;
     width: 100%; /* Ensure the image takes the full width of the card */
     height: auto; /* Maintain aspect ratio */
+    transition: transform 0.4s ease;
+}
+
+.card a:hover .card-img-top {
+    transform: scale(1.03);
+}
+
+.card > div:first-child {
+    overflow: hidden;
 }
 
 .photo-author-overlay {
     position: absolute;
-    bottom: 0px; 
-    right: 0px;
-    font-size: 0.5rem; 
-    color: white; 
-    background-color: rgba(46, 38, 31, 0.6); 
-    padding: 2px 5px; 
-    border-radius: 3px; 
-    z-index: 10; 
+    bottom: 6px;
+    right: 6px;
+    font-size: 0.5rem;
+    color: white;
+    background-color: rgba(20, 17, 14, 0.55);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    padding: 2px 6px;
+    border-radius: var(--radius-pill);
+    z-index: 10;
 }
 
 .confidence-score {
@@ -604,7 +884,7 @@ nav .navbar-nav {
 
 .recorder-note {
     background-color: var(--plot-primary-color);
-    border-radius: 10px;
+    border-radius: var(--radius);
     color: white;
     padding: 10px 15px;
     font-size: 0.85rem;
@@ -630,9 +910,17 @@ nav .navbar-nav {
     padding: 5px;
     padding-left: 10px;
     font-size: 0.7rem;
-    border: 1px solid #e0e0e0;
-    border-radius: 10px;
+    background-color: var(--surface-muted);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
     margin-top: 10px;
+}
+
+/* Rounded map frame */
+.main-content .leaflet-container,
+.species-main-content .leaflet-container {
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
 }
 
 .footer-logo {
@@ -642,10 +930,21 @@ nav .navbar-nav {
 
 .footer {
     background-color: var(--secondary-color);
-    padding: 20px;
+    padding: 40px 20px 20px;
+    margin-top: 2rem;
     color: white;
     text-align: center;
-    border-bottom: 5px solid var(--primary-color);
+    border-bottom: 3px solid var(--primary-color);
+}
+
+.footer h5 {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.9;
+}
+
+.footer li {
+    margin-bottom: 0.25rem;
 }
 
 .footer .footer-content {
@@ -681,12 +980,14 @@ nav .navbar-nav {
 }
 
 .footer-link {
-    color: white;
+    color: rgba(255, 255, 255, 0.75);
     text-decoration: none;
 }
 
 .footer-link:hover {
+    color: white;
     text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 /* SPECIES PAGE */
@@ -770,15 +1071,15 @@ nav .navbar-nav {
 }
 
 .learn-more-btn {
-    background-color: var(--button-color); 
-    border-radius: 20px;
+    background-color: var(--button-color);
+    border-radius: var(--radius-pill);
     font-size: 0.8rem;
     max-width: 200px;
 }
 
 .learn-more-btn:hover {
-    background-color: white;
-    color: var(--button-color);
+    background-color: var(--button-color);
+    color: white;
     text-decoration: none;
 }
 
@@ -814,14 +1115,41 @@ nav .navbar-nav {
     margin-left: 0px;
 }
 
+/* Tables: no grid lines, rounded frame, light header */
 .detections-table {
     margin-top: 20px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+}
+
+.detections-table > :not(caption) > * > * {
+    border-left-width: 0;
+    border-right-width: 0;
+    border-color: var(--border-subtle);
+}
+
+.detections-table > tbody > tr:last-child > * {
+    border-bottom-width: 0;
 }
 
 .detections-table th {
     position: relative;
     text-align: center; /* Center the text in the header */
     cursor: pointer; /* Make the entire header clickable */
+    background-color: var(--surface-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #555;
+    transition: color var(--ease);
+}
+
+.detections-table th:hover {
+    color: var(--primary-color);
 }
 
 .detections-table th .sortable-header {
@@ -921,7 +1249,7 @@ nav .navbar-nav {
 .species-thumbnail {
     height: 40px;
     object-fit: cover;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     margin-right: 10px;
     vertical-align: middle;
 }
@@ -985,7 +1313,9 @@ nav .navbar-nav {
     right: 0;
     bottom: 0;
     left: 0;
-    background-color: rgba(0,0,0,0.7);
+    background-color: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     z-index: 990;
 }
 
@@ -1018,10 +1348,10 @@ nav .navbar-nav {
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 9999;
-    background: var(--bs-gray-100);
-    padding: 20px;
-    border-radius: 5px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    background: #fff;
+    padding: 24px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
     top: 100%;
     opacity: 0;
     display:none;
@@ -1093,9 +1423,10 @@ nav .navbar-nav {
 }
 
 .markdown-content li {
-    font-family: 'Merriweather', serif;
-    font-weight: 300;
-    font-size: .85rem;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.75;
 }
 
 /* Maps use fractional zoom; overlap tiles by half a pixel to hide hairline seams */
