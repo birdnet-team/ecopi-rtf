@@ -19,6 +19,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   readable size (Montserrat and Merriweather stand in for Gibson and Suisse
   Works).
 
+### Fixed
+
+- Czech letters such as ě, ř, ů, č and ž rendered in a system fallback font
+  because the bundled Montserrat and Merriweather files only covered Latin-1.
+  Matching latin-ext subsets are now bundled (loaded only when needed), and Noto
+  Sans / Noto Serif sit before the generic fallback, per the brand guide's rule
+  for non-Latin scripts.
+
 ## [2.0.0] - Unreleased
 
 ### Changed

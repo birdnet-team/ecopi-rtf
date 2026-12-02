@@ -257,7 +257,7 @@ def get_weekly_detections_plot(detections, locale="en", log_strength=0.99):
         margin=dict(l=0, r=8, t=0, b=20),  # Right margin keeps the last tick label visible
         paper_bgcolor="rgba(0,0,0,0)",  # Transparent background
         plot_bgcolor="rgba(0,0,0,0)",  # Transparent plot area
-        font=dict(family="Montserrat, sans-serif", size=11, color="#333"),
+        font=dict(family="Montserrat, 'Noto Sans', sans-serif", size=11, color="#333"),
         legend=dict(orientation="h", yanchor="top", y=-0.3, xanchor="center", x=0.5),
     )
 
