@@ -27,8 +27,12 @@ def test_responsive_image_srcset():
 def test_rotating_choice_is_stable_within_a_slot():
     options = ["a.jpg", "b.jpg", "c.jpg"]
     slot_start = 1000 * images.ROTATION_SECONDS
-    assert images.rotating_choice(options, slot_start) == images.rotating_choice(options, slot_start + images.ROTATION_SECONDS - 1)
-    assert images.rotating_choice(options, slot_start) != images.rotating_choice(options, slot_start + images.ROTATION_SECONDS)
+    assert images.rotating_choice(options, slot_start) == images.rotating_choice(
+        options, slot_start + images.ROTATION_SECONDS - 1
+    )
+    assert images.rotating_choice(options, slot_start) != images.rotating_choice(
+        options, slot_start + images.ROTATION_SECONDS
+    )
 
 
 def test_index_preloads_the_header_the_page_renders(monkeypatch):
