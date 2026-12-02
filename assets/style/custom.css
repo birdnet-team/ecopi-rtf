@@ -87,29 +87,37 @@ body {
     }
 }
 
+/* Type hierarchy follows the Cornell Lab brand guide (Gibson / Suisse Works).
+   Montserrat and Merriweather stand in; both run larger than the brand faces,
+   so body and subhead sizes are scaled down slightly to match visually. */
 h1, h2, h3, h4, h5 {
     font-family: 'Montserrat', sans-serif; /* Ensure Montserrat font is applied */
-    letter-spacing: -.03em; /* Adjust letter spacing for headings */
+    letter-spacing: -.02em; /* Adjust letter spacing for headings */
 }
 
 h1 {
     font-weight: 300; /* Light */
-    font-size: 4.0rem; /* Headline size */
+    font-size: 4.625rem; /* Headline size */
 }
 
 h2 {
     font-weight: 300; /* Light */
-    font-size: 2.25rem; /* Subhead size */
+    font-size: 2.5rem; /* Subhead size */
 }
 
 h3 {
-    font-weight: 400; /* Regular */
-    font-size: 1.75rem; /* Title size */
+    font-weight: 400; /* Book */
+    font-size: 2rem; /* Title size */
 }
 
 h4 {
-    font-weight: 400; /* Regular */
-    font-size: 1.33em; /* Section tag size */
+    font-weight: 400; /* Book */
+    font-size: 1.5rem; /* Section tag size */
+}
+
+/* Player control icons are h4 elements */
+h4.bi {
+    font-size: 1.33em;
 }
 
 h5 {
@@ -122,12 +130,18 @@ h6 {
     font-size: 0.9em; /* Section tag size */
 }
 
+/* Paragraph copy: Suisse Works Regular 1.125rem in the guide */
 p {
     font-family: 'Merriweather', serif;
-    font-weight: 300;
-    font-size: .85rem;
+    font-weight: 400;
+    font-size: 1rem;
     line-height: 1.75;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.01em;
+}
+
+/* Small paragraph copy: Suisse Works Regular .875rem in the guide */
+p.small-text {
+    font-size: 0.8rem;
 }
 
 a {
@@ -503,10 +517,11 @@ nav .navbar-nav {
     padding: 2rem 15px 15px;
 }
 
+/* Section headings use the guide's subhead (h2) style */
 .divider-heading {
     margin-top: 0;
     margin-bottom: 0.4em;
-    font-size: 1.75em;
+    font-size: 2.25rem;
     font-weight: 300;
     text-align: center;
     position: relative;
@@ -530,6 +545,12 @@ nav .navbar-nav {
     flex-direction: column;
     align-items: center;
     margin-top: 3.5rem;
+}
+
+@media (max-width: 576px) {
+    .divider-heading {
+        font-size: 1.5rem;
+    }
 }
 
 .text-right {
@@ -1333,8 +1354,9 @@ a:hover > .species-image {
 
 .markdown-content li {
     font-family: 'Merriweather', serif;
-    font-weight: 300;
-    font-size: .85rem;
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.75;
 }
 
 /* Maps use fractional zoom; overlap tiles by half a pixel to hide hairline seams */

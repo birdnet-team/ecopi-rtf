@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   vertical divider lines, rounded cards with a soft shadow and hover lift, pill
   buttons and weather chips, borderless tables with a light header, rounded map
   and popups, visible keyboard focus rings and reduced-motion support.
+- Aligned the type hierarchy with the Cornell Lab brand guide: light h1/h2 and
+  section headings, larger h3/h4, and regular-weight body copy at a more
+  readable size (Montserrat and Merriweather stand in for Gibson and Suisse
+  Works).
 
 ## [2.0.0] - Unreleased
 
