@@ -98,7 +98,7 @@ Set these in `.env` (see [`.env.example`](.env.example)) or in the environment o
 
 ### Project configs
 
-Each project is one YAML file in `configs/`: the ecoPi project and recorder group, recorders with their locations and images, map center and time zone, colors, logos, header images, partners, and team. To create a new project, copy `configs/swamp_config.yaml` as a template, add the assets it references (logos, header images, favicon, PWA icons), and create `assets/<project>_species_info.json` (see [Maintenance scripts](#maintenance-scripts)). User-facing text and its translations live in `assets/strings.yaml`.
+Each project is one YAML file in `configs/`: the ecoPi project and recorder group, recorders with their locations and images, map center and time zone, colors, logos, header images, partners, and team. To create a new project, copy `configs/swamp_config.yaml` as a template, add the assets it references (logos, header images, favicon, PWA icons; run `scripts/optimize_images.py` for new header images), and create `assets/<project>_species_info.json` (see [Maintenance scripts](#maintenance-scripts)). User-facing text and its translations live in `assets/strings.yaml`.
 
 ## Deployment
 
@@ -160,7 +160,10 @@ For larger exports, use `scripts/export_detections.py` with your own ecoPi token
 ```bash
 python scripts/update_species_info.py      # refresh assets/<project>_species_info.json
 python scripts/export_detections.py --help # export detections with windowed pagination
+python scripts/optimize_images.py          # downscaled header images in assets/header_img/responsive
 ```
+
+Run `optimize_images.py` after adding or replacing a header image (and commit its output); the app serves the downscaled copies via `srcset` and falls back to the original when there are none.
 
 `update_species_info.py` refreshes the species info files from the [BirdNET taxonomy service](https://birdnet.cornell.edu/taxonomy) (names, images, descriptions); weekly frequencies and blacklist flags are preserved.
 

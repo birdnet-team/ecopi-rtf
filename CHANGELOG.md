@@ -18,6 +18,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   section headings, larger h3/h4, and regular-weight body copy at a more
   readable size (Montserrat and Merriweather stand in for Gibson and Suisse
   Works).
+- Header images load much faster on phones and slow connections: each device
+  gets a downscaled copy sized for its screen (about 60–110 KB on a phone
+  instead of up to 1.2 MB), and the image is preloaded with the page instead of
+  after all scripts. Header images now rotate every 10 minutes instead of on
+  every page load.
 
 ### Fixed
 
