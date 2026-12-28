@@ -29,6 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- CSV and JSON detection exports no longer duplicate records at shared weekly
+  time-window boundaries.
 - Czech letters such as ě, ř, ů, č and ž rendered in a system fallback font
   because the bundled Montserrat and Merriweather files only covered Latin-1.
   Matching latin-ext subsets are now bundled (loaded only when needed), and Noto
