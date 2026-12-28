@@ -52,6 +52,7 @@ def main():
         filters["has_media"] = "true"
 
     rows = []
+    seen_uids: set[str] = set()
     window = start
     while window < end:
         window_end = min(window + timedelta(days=7), end)
@@ -61,7 +62,14 @@ def main():
         )
         if len(batch) >= 10000:
             print(f"warning: {window:%Y-%m-%d} week truncated at 10000 rows; use a narrower filter", file=sys.stderr)
-        rows.extend(batch)
+        # Adjacent windows share an inclusive endpoint. Keep each detection UID once.
+        for row in batch:
+            uid = row.get("uid")
+            if uid:
+                if uid in seen_uids:
+                    continue
+                seen_uids.add(uid)
+            rows.append(row)
         print(f"{window:%Y-%m-%d} .. {window_end:%Y-%m-%d}: {len(batch)} rows", file=sys.stderr)
         window = window_end
         time.sleep(0.5)  # be gentle with the API
